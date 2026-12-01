@@ -2200,7 +2200,7 @@
 
    BUILD is rewritten on every release. Never edit it by hand.
    ========================================================================== */
-var BUILD='202612011353';
+var BUILD='202612011401';
 
 function checkForUpdate(){
   var url=location.pathname.replace(/[^/]*$/,'')+'index.html?cb='+Date.now();
@@ -3157,7 +3157,8 @@ var DEFAULTS={
     {id:'c-hotpack',   name:'Instant hot pack',             unit:'each'},
     {id:'c-eyewash',   name:'Eye wash',                     unit:'bottle'},
     {id:'c-tongue',    name:'Tongue depressor',             unit:'each'},
-    {id:'c-flashlight',name:'Flashlight',                   unit:'each'},
+    // `at:'jk'`: only from a jumpkit (or the bike jumpkit) — see jkUnits().
+    {id:'c-flashlight',name:'Flashlight',                   unit:'each', at:'jk'},
     {id:'c-ccollar',   name:'C-collar',                     unit:'each'},
     {id:'c-sam',       name:'SAM splint',                   unit:'each'},
     {id:'c-tq',        name:'Tourniquet',                   unit:'each'},
@@ -5709,10 +5710,21 @@ function aedUnits(){
   });
   return usageSources().filter(function(u){ return u.type && types[u.type]; });
 }
+/* Jumpkits, found by the line only they carry, plus the bike jumpkit. */
+function jkUnits(){
+  var types={};
+  (DB.bags||[]).forEach(function(b){
+    (b.sections||[]).forEach(function(sec){
+      (sec.items||[]).forEach(function(it){ if(it && it.id==='jk-penlight') types[b.id]=1; });
+    });
+  });
+  return usageSources().filter(function(u){ return (u.type && types[u.type]) || u.id===BIKE_SOURCE.id; });
+}
 // Where one usage item can have come from: everywhere, unless it says otherwise.
 function usageSourcesFor(itemId){
   var c=(DB.consumables||[]).filter(function(x){ return x.id===itemId; })[0];
   if(c && c.at==='aed'){ var a=aedUnits(); if(a.length) return a; }
+  if(itemId==='c-flashlight' || (c && c.at==='jk')){ var j=jkUnits(); if(j.length) return j; }
   return usageSources();
 }
 
