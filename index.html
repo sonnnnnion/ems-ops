@@ -2200,7 +2200,7 @@
 
    BUILD is rewritten on every release. Never edit it by hand.
    ========================================================================== */
-var BUILD='202611151524';
+var BUILD='202612011353';
 
 function checkForUpdate(){
   var url=location.pathname.replace(/[^/]*$/,'')+'index.html?cb='+Date.now();
@@ -2826,7 +2826,8 @@ var DEFAULTS={
          {id:'jk-glucose', label:'(1) glucose packet', exp:true},
          {id:'jk-tongue', label:'(3) tongue depressors'},
          {id:'jk-shears', label:'(1) pair of trauma shears'},
-         {id:'jk-penlight', label:'(1) pen light'}]},
+         {id:'jk-penlight', label:'(1) pen light'},
+         {id:'jk-flashlight', label:'(1) flashlight'}]},
        {name:'Zippered lid pocket', items:[
          {id:'jk-n95', label:'(2) N-95 masks'},
          {id:'jk-surgical', label:'(3) surgical masks'},
@@ -3156,6 +3157,7 @@ var DEFAULTS={
     {id:'c-hotpack',   name:'Instant hot pack',             unit:'each'},
     {id:'c-eyewash',   name:'Eye wash',                     unit:'bottle'},
     {id:'c-tongue',    name:'Tongue depressor',             unit:'each'},
+    {id:'c-flashlight',name:'Flashlight',                   unit:'each'},
     {id:'c-ccollar',   name:'C-collar',                     unit:'each'},
     {id:'c-sam',       name:'SAM splint',                   unit:'each'},
     {id:'c-tq',        name:'Tourniquet',                   unit:'each'},
@@ -3481,7 +3483,8 @@ var LABEL_FIXES={
 
 // New checklist lines for bags that already shipped. Same rule as the fixes above.
 var ITEM_ADDS=[
-  {after:'bb-aed', item:{id:'bb-aedpads', label:'Adult AED pads', exp:true}}
+  {after:'bb-aed', item:{id:'bb-aedpads', label:'Adult AED pads', exp:true}},
+  {after:'jk-penlight', item:{id:'jk-flashlight', label:'(1) flashlight'}}
 ];
 
 /* One checklist line become several, by the old line's id. The Equipment
